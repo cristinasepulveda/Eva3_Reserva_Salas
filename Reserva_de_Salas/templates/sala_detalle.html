@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle sala {{ sala.nombre }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+
+        <h1 class="text-center mb-4 fw-bold">
+            Sala: {{ sala.nombre }}
+        </h1>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="fw-semibold">Información de la sala</h4>
+                <hr>
+
+                <p><strong>Capacidad máxima:</strong> {{ sala.capacidad_maxima }}</p>
+
+                <p>
+                    <strong>Habilitada:</strong>
+                    {% if sala.habilitada %}
+                        <span class="badge bg-success">Sí</span>
+                    {% else %}
+                        <span class="badge bg-danger">No</span>
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Estado:</strong>
+                    {% if reserva_activa %}
+                        <span class="badge bg-danger">Reservada</span>
+                    {% else %}
+                        <span class="badge bg-success">Disponible</span>
+                    {% endif %}
+                </p>
+
+            </div>
+        </div>
+
+        {% if reserva_activa %}
+        <div class="card shadow-sm mb-4 border-danger">
+            <div class="card-header bg-danger text-white fw-bold">
+                Reserva en curso
+            </div>
+            <div class="card-body">
+
+                <p><strong>RUT:</strong> {{ reserva_activa.rut }}</p>
+                <p><strong>Inicio:</strong> {{ reserva_activa.fecha_hora_inicio }}</p>
+                <p><strong>Término:</strong> {{ reserva_activa.fecha_hora_termino }}</p>
+
+            </div>
+        </div>
+
+        {% elif sala.habilitada %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white fw-bold">
+                Reservar esta sala
+            </div>
+            <div class="card-body">
+
+                <form method="post" class="mt-3">
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Reservar
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert alert-warning text-center">
+            Esta sala no está habilitada para reservas.
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-3">
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                Volver a la lista de salas
+            </a>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
